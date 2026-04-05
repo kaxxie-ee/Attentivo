@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Attention Tracker",
+  "version": "1.0",
+  "description": "Displays attention pop-up questions during active class sessions",
+
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+
+  "host_permissions": [
+    "http://localhost/*"
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "content_scripts": [
+    {
+      "matches": [
+  "http://localhost/*",
+  "http://*/*",
+  "https://*/*",
+  "https://meet.google.com/*",
+  "https://*.zoom.us/*"
+],
+      "js": ["content.js"]
+    }
+  ],
+
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
